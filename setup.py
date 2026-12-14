@@ -2,10 +2,10 @@ from setuptools import setup, find_packages
 
 setup(
     name='imagezipdataset',
-    version='0.0.1',
+    version='0.1.0',
     py_modules=['zipdataset'],
     url='https://github.com/CeadeS/ImageZipDataset',
-    license='BSD-3-Clause License',
+    license='ISC License',
     author='Martin Hofmann',
     author_email='Martin.Hofmann@tu-ilmenau.de',
     description='Loading Images from Zipfiles Directly.',
@@ -20,7 +20,7 @@ setup(
         'Intended Audience :: Developers',
         'Intended Audience :: Education',
         'Intended Audience :: Science/Research',
-        'License :: OSI Approved :: BSD License',
+        'License :: OSI Approved :: ISC License (ISCL)',
         'Operating System :: POSIX :: Linux',
         'Operating System :: Microsoft :: Windows :: Windows 10',
         'Programming Language :: Python :: 3',

@@ -7,7 +7,7 @@ keeps millions of small TIFF/PNG files manageable on network storage.
 ## Installation
 
 ```bash
-pip install "git+https://github.com/CeadeS/ImageZipDataset"
+pip install "git+https://github.com/CeadeS/ImageZipDataset@v0.1.0"
 ```
 
 ## Usage
@@ -40,3 +40,7 @@ image, label = train[0]
 
 The archive is opened lazily in each worker, so the dataset can be used with
 `DataLoader(num_workers > 0)`.
+
+## License
+
+ISC, see [LICENSE](LICENSE).
