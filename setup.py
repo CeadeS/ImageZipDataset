@@ -3,7 +3,7 @@ from setuptools import setup, find_packages
 setup(
     name='imagezipdataset',
     version='0.0.1',
-    packages=find_packages(),
+    py_modules=['zipdataset'],
     url='https://github.com/CeadeS/ImageZipDataset',
     license='BSD-3-Clause License',
     author='Martin Hofmann',
@@ -12,6 +12,7 @@ setup(
     install_requires=[
        'numpy',
        'torch',
+       'pandas',
        'Pillow'
        ],
     classifiers=[

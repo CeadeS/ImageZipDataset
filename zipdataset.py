@@ -53,6 +53,8 @@ class ImageZipDataset(torch.utils.data.Dataset):
         self.indices = list(range(len(self.metadata)))
         random.Random(random_seed).shuffle(self.indices)
         # prepare split
+        self.l_key = l_key
+        self.f_key = f_key
         
 
         if custom_split_method is None:
@@ -62,9 +64,10 @@ class ImageZipDataset(torch.utils.data.Dataset):
 
 
         self.classes = self.metadata[l_key].unique()
-        print(f"number classes {max(self.classes)+1}")
+        print(f"number classes {int(max(self.classes))+1}")
 
         self.samples = list(zip(self.metadata[f_key], self.metadata[l_key]))
+        
 
     def __getitem__(self, index):
         """
@@ -74,11 +77,11 @@ class ImageZipDataset(torch.utils.data.Dataset):
             tuple: (sample, target) where target is class_index of the target class.
         """
         #resolve index
-        index = self.indices[index]
+        resolved_index = self.indices[index]
         if self.zip_file is None:
             self.zip_file = ZipFile(self._zip_path, 'r')
 
-        path, target = self.samples[index]
+        path, target = self.samples[resolved_index]
         target = torch.as_tensor(target)
 
         with self.zip_file.open(path) as f:
@@ -92,7 +95,7 @@ class ImageZipDataset(torch.utils.data.Dataset):
 
         if not self.return_indexes: return sample, target
 
-        return sample, (target, index)
+        return sample, (target, resolved_index)
 
 
 
